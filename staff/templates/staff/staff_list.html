@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Staff Members</h1>
+<a href="{% url 'staff_create' %}" class="bg-blue-500 text-white px-4 py-2 rounded mb-4 inline-block">Add New Staff</a>
+
+<table class="table-auto border-collapse border border-gray-300 w-full">
+    <thead>
+        <tr class="bg-gray-200">
+            <th class="border border-gray-300 px-4 py-2">Name</th>
+            <th class="border border-gray-300 px-4 py-2">Email</th>
+            <th class="border border-gray-300 px-4 py-2">Phone</th>
+            <th class="border border-gray-300 px-4 py-2">Position</th>
+            <th class="border border-gray-300 px-4 py-2">Salary</th>
+            <th class="border border-gray-300 px-4 py-2">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for staff in staff_members %}
+        <tr>
+            <td class="border border-gray-300 px-4 py-2">{{ staff.first_name }} {{ staff.last_name }}</td>
+            <td class="border border-gray-300 px-4 py-2">{{ staff.email }}</td>
+            <td class="border border-gray-300 px-4 py-2">{{ staff.phone }}</td>
+            <td class="border border-gray-300 px-4 py-2">{{ staff.position }}</td>
+            <td class="border border-gray-300 px-4 py-2">{{ staff.salary }}</td>
+            <td class="border border-gray-300 px-4 py-2">
+                <a href="{% url 'staff_update' staff.pk %}" class="text-blue-500">Edit</a> |
+                <a href="{% url 'staff_delete' staff.pk %}" class="text-red-500">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center px-4 py-2">No staff found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

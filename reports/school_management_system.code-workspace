@@ -1,0 +1,29 @@
+{
+	"folders": [
+		{
+			"path": "../school_management_system"
+		},
+		{
+			"path": "../exams"
+		},
+		{
+			"path": "../students"
+		},
+		{
+			"path": "../fees"
+		},
+		{
+			"path": "../school_settings"
+		},
+		{
+			"path": "../communication"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../staff"
+		}
+	],
+	"settings": {}
+}

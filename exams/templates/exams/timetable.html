@@ -1,0 +1,25 @@
+<h2>Exam Timetable</h2>
+
+<table border="1">
+
+<tr>
+<th>Exam</th>
+<th>Subject</th>
+<th>Date</th>
+<th>Start</th>
+<th>End</th>
+</tr>
+
+{% for exam in exams %}
+
+<tr>
+<td>{{ exam.exam_name }}</td>
+<td>{{ exam.subject }}</td>
+<td>{{ exam.exam_date }}</td>
+<td>{{ exam.start_time }}</td>
+<td>{{ exam.end_time }}</td>
+</tr>
+
+{% endfor %}
+
+</table>

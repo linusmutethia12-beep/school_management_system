@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">💰 Finance Report</h1>
+
+<table class="table-auto w-full border">
+    <thead>
+        <tr class="bg-gray-200">
+            <th class="border px-4 py-2">Student</th>
+            <th class="border px-4 py-2">Payment Type</th>
+            <th class="border px-4 py-2">Amount</th>
+            <th class="border px-4 py-2">Date Paid</th>
+            <th class="border px-4 py-2">Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for payment in payments %}
+        <tr>
+            <td class="border px-4 py-2">{{ payment.student.name }}</td>
+            <td class="border px-4 py-2">{{ payment.payment_type }}</td>
+            <td class="border px-4 py-2">{{ payment.amount }}</td>
+            <td class="border px-4 py-2">{{ payment.date_paid|date:"Y-m-d" }}</td>
+            <td class="border px-4 py-2">{{ payment.status }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="border px-4 py-2 text-center">No payments recorded</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

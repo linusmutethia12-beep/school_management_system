@@ -1,0 +1,72 @@
+<h1>Fee Management Dashboard</h1>
+
+<h2>Finance Summary</h2>
+
+<p>Total Fees Expected: {{ total_fees }}</p>
+
+<p>Total Paid: {{ total_paid }}</p>
+
+<p>Outstanding Balance: {{ balance }}</p>
+
+<p>Payments Today: {{ today_payments }}</p>
+
+
+<hr>
+
+<h2>Recent Payments</h2>
+
+<table border="1">
+
+<tr>
+<th>Student</th>
+<th>Amount</th>
+<th>Method</th>
+<th>Date</th>
+</tr>
+
+{% for payment in recent_payments %}
+
+<tr>
+
+<td>{{ payment.invoice.student }}</td>
+
+<td>{{ payment.amount }}</td>
+
+<td>{{ payment.method }}</td>
+
+<td>{{ payment.date_paid }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+<hr>
+
+<h2>Fee Defaulters</h2>
+
+<table border="1">
+
+<tr>
+<th>Student</th>
+<th>Term</th>
+<th>Balance</th>
+</tr>
+
+{% for invoice in defaulters %}
+
+<tr>
+
+<td>{{ invoice.student }}</td>
+
+<td>{{ invoice.structure.term }}</td>
+
+<td>{{ invoice.balance }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>

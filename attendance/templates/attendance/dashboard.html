@@ -1,0 +1,28 @@
+<h1>Attendance Dashboard</h1>
+
+<p>Total Students: {{ total_students }}</p>
+
+<p>Present: {{ present }}</p>
+
+<p>Absent: {{ absent }}</p>
+
+<a href="{% url 'take_attendance' %}">Take Attendance</a>
+
+<a href="{% url 'attendance_report' %}">View Report</a>
+<li>
+<a href="/attendance/">
+Attendance
+</a>
+</li>
+
+<li>
+<a href="/attendance/take/">
+Take Attendance
+</a>
+</li>
+
+<li>
+<a href="/attendance/report/">
+Attendance Report
+</a>
+</li>

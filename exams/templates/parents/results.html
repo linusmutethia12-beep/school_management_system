@@ -1,0 +1,18 @@
+<h2>My Child Results</h2>
+
+<table border="1">
+<tr>
+<th>Subject</th>
+<th>Score</th>
+</tr>
+
+{% for mark in marks %}
+
+<tr>
+<td>{{ mark.subject }}</td>
+<td>{{ mark.score }}</td>
+</tr>
+
+{% endfor %}
+
+</table>

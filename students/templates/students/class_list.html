@@ -1,0 +1,9 @@
+<h1>Classes</h1>
+<a href="{% url 'class_add' %}">Add Class</a>
+<ul>
+    {% for cls in classes %}
+    <li>{{ cls.name }} - {{ cls.description }}</li>
+    {% empty %}
+    <li>No classes yet.</li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,10 @@
+.badge {
+    font-size: 0.85rem;
+    padding: 0.4em 0.6em;
+}
+.card {
+    transition: transform 0.2s;
+}
+.card:hover {
+    transform: scale(1.03);
+}

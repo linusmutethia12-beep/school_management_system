@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">📊 SMS Dashboard</h1>
+
+<!-- Messages -->
+{% if messages %}
+<div class="mb-4">
+    {% for message in messages %}
+        <div class="p-3 rounded mb-2 
+            {% if message.tags == 'error' %}bg-red-100 text-red-800
+            {% elif message.tags == 'warning' %}bg-yellow-100 text-yellow-800
+            {% else %}bg-green-100 text-green-800{% endif %}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Stats cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-green-500 text-white p-6 rounded shadow">
+        <h2 class="text-xl font-semibold">Sent</h2>
+        <p class="text-3xl">{{ chart_data.counts.0 }}</p>
+    </div>
+    <div class="bg-red-500 text-white p-6 rounded shadow">
+        <h2 class="text-xl font-semibold">Failed</h2>
+        <p class="text-3xl">{{ chart_data.counts.1 }}</p>
+    </div>
+    <div class="bg-yellow-500 text-white p-6 rounded shadow">
+        <h2 class="text-xl font-semibold">Pending</h2>
+        <p class="text-3xl">{{ chart_data.counts.2 }}</p>
+    </div>
+</div>
+
+<!-- Bulk SMS Form -->
+<div class="bg-white rounded shadow p-6 mb-8">
+    <h2 class="text-2xl font-semibold mb-4">Send Bulk SMS</h2>
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+        <div>
+            <label class="block mb-1 font-medium">Template</label>
+            <select name="template" class="border rounded px-3 py-2 w-full">
+                <option value="">Select Template</option>
+                {% for template in templates %}
+                <option value="{{ template.id }}">{{ template.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block mb-1 font-medium">Group</label>
+            <select name="group" class="border rounded px-3 py-2 w-full">
+                <option value="">Select Group</option>
+                {% for group in groups %}
+                <option value="{{ group.id }}">{{ group.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+            Send SMS
+        </button>
+    </form>
+</div>
+
+<!-- SMS Logs Table -->
+<div class="bg-white rounded shadow p-6 mb-8">
+    <h2 class="text-2xl font-semibold mb-4">SMS Logs</h2>
+    <div class="overflow-x-auto">
+        <table class="min-w-full border border-gray-200">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="px-4 py-2 border">Phone</th>
+                    <th class="px-4 py-2 border">Message</th>
+                    <th class="px-4 py-2 border">Status</th>
+                    <th class="px-4 py-2 border">Sent At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if logs %}
+                    {% for log in logs %}
+                    <tr class="text-gray-700">
+                        <td class="px-4 py-2 border">{{ log.phone_number }}</td>
+                        <td class="px-4 py-2 border">{{ log.message|truncatechars:50 }}</td>
+                        <td class="px-4 py-2 border">
+                            {% if log.status == "Sent" %}
+                                <span class="text-green-600 font-semibold">{{ log.status }}</span>
+                            {% elif log.status == "Failed" %}
+                                <span class="text-red-600 font-semibold">{{ log.status }}</span>
+                            {% else %}
+                                <span class="text-yellow-600 font-semibold">{{ log.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-4 py-2 border">{{ log.sent_at|date:"Y-m-d H:i" }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4">No SMS logs found.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Chart -->
+<div class="bg-white rounded shadow p-6 mb-8">
+    <h2 class="text-2xl font-semibold mb-4">SMS Status Chart</h2>
+    <canvas id="smsChart" class="w-full h-64"></canvas>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('smsChart').getContext('2d');
+const smsChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: {{ chart_data.labels|safe }},
+        datasets: [{
+            data: {{ chart_data.counts|safe }},
+            backgroundColor: ['#10B981', '#EF4444', '#F59E0B'],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { position: 'bottom' },
+            title: { display: true, text: 'SMS Status Distribution' }
+        }
+    }
+});
+</script>
+{% endblock %}

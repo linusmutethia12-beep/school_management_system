@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">📊 Reports Dashboard</h1>
+
+<!-- Tabs -->
+<div class="mb-4">
+    <button onclick="showTab('students')" class="tab-btn bg-green-500 text-white px-4 py-2 rounded">Students</button>
+    <button onclick="showTab('staff')" class="tab-btn bg-blue-500 text-white px-4 py-2 rounded">Staff</button>
+    <button onclick="showTab('finance')" class="tab-btn bg-yellow-500 text-white px-4 py-2 rounded">Finance</button>
+</div>
+
+<!-- Student Tab -->
+<div id="students" class="tab-content">
+    <h2 class="text-xl font-semibold mb-2">Student Report</h2>
+    <a href="{% url 'student_report_excel' %}" class="btn bg-green-600 text-white px-4 py-2 rounded">Export Excel</a>
+    <a href="{% url 'student_report_pdf' %}" class="btn bg-blue-600 text-white px-4 py-2 rounded">Export PDF</a>
+
+    <table class="table-auto w-full border mt-4">
+        <thead class="bg-gray-200">
+            <tr>
+                <th class="border px-4 py-2">Name</th>
+                <th class="border px-4 py-2">Class</th>
+                <th class="border px-4 py-2">Email</th>
+                <th class="border px-4 py-2">Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td class="border px-4 py-2">{{ s.name }}</td>
+                <td class="border px-4 py-2">{{ s.student_class.name }}</td>
+                <td class="border px-4 py-2">{{ s.email }}</td>
+                <td class="border px-4 py-2">{{ s.phone }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Staff Tab -->
+<div id="staff" class="tab-content" style="display:none">
+    <h2 class="text-xl font-semibold mb-2">Staff Report</h2>
+    <a href="{% url 'staff_report_excel' %}" class="btn bg-green-600 text-white px-4 py-2 rounded">Export Excel</a>
+    <a href="{% url 'staff_report_pdf' %}" class="btn bg-blue-600 text-white px-4 py-2 rounded">Export PDF</a>
+
+    <table class="table-auto w-full border mt-4">
+        <thead class="bg-gray-200">
+            <tr>
+                <th class="border px-4 py-2">Name</th>
+                <th class="border px-4 py-2">Position</th>
+                <th class="border px-4 py-2">Email</th>
+                <th class="border px-4 py-2">Phone</th>
+                <th class="border px-4 py-2">Date Joined</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for staff in staff_members %}
+            <tr>
+                <td class="border px-4 py-2">{{ staff.name }}</td>
+                <td class="border px-4 py-2">{{ staff.position }}</td>
+                <td class="border px-4 py-2">{{ staff.email }}</td>
+                <td class="border px-4 py-2">{{ staff.phone }}</td>
+                <td class="border px-4 py-2">{{ staff.date_joined|date:"Y-m-d" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Finance Tab -->
+<div id="finance" class="tab-content" style="display:none">
+    <h2 class="text-xl font-semibold mb-2">Finance Report</h2>
+    <a href="{% url 'finance_report_excel' %}" class="btn bg-green-600 text-white px-4 py-2 rounded">Export Excel</a>
+    <a href="{% url 'finance_report_pdf' %}" class="btn bg-blue-600 text-white px-4 py-2 rounded">Export PDF</a>
+
+    <table class="table-auto w-full border mt-4">
+        <thead class="bg-gray-200">
+            <tr>
+                <th class="border px-4 py-2">Student</th>
+                <th class="border px-4 py-2">Payment Type</th>
+                <th class="border px-4 py-2">Amount</th>
+                <th class="border px-4 py-2">Date Paid</th>
+                <th class="border px-4 py-2">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for payment in payments %}
+            <tr>
+                <td class="border px-4 py-2">{{ payment.student.name }}</td>
+                <td class="border px-4 py-2">{{ payment.payment_type }}</td>
+                <td class="border px-4 py-2">{{ payment.amount }}</td>
+                <td class="border px-4 py-2">{{ payment.date_paid|date:"Y-m-d" }}</td>
+                <td class="border px-4 py-2">{{ payment.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Tab JS -->
+<script>
+function showTab(tabName){
+    const tabs = document.getElementsByClassName('tab-content');
+    for(let t of tabs){
+        t.style.display = 'none';
+    }
+    document.getElementById(tabName).style.display = 'block';
+}
+</script>
+{% endblock %}

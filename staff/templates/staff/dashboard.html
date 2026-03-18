@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">📊 Staff Dashboard</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+    <!-- Total Staff -->
+    <div class="bg-blue-500 text-white p-6 rounded shadow">
+        <h2 class="text-xl font-semibold">Total Staff</h2>
+        <p class="text-3xl mt-4">{{ total_staff }}</p>
+    </div>
+
+    <!-- Average Salary -->
+    <div class="bg-green-500 text-white p-6 rounded shadow">
+        <h2 class="text-xl font-semibold">Average Salary</h2>
+        <p class="text-3xl mt-4">${{ average_salary|floatformat:2 }}</p>
+    </div>
+
+    <!-- Positions Breakdown -->
+    <div class="bg-purple-500 text-white p-6 rounded shadow">
+        <h2 class="text-xl font-semibold">Staff by Position</h2>
+        <ul class="mt-4 list-disc list-inside">
+            {% for position, count in staff_by_position.items %}
+                <li>{{ position }}: {{ count }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+<!-- Recent Joins Table -->
+<div class="bg-white p-6 rounded shadow">
+    <h2 class="text-2xl font-semibold mb-4">Recently Joined Staff</h2>
+    <table class="table-auto border-collapse border border-gray-300 w-full">
+        <thead>
+            <tr class="bg-gray-200">
+                <th class="border border-gray-300 px-4 py-2">Name</th>
+                <th class="border border-gray-300 px-4 py-2">Position</th>
+                <th class="border border-gray-300 px-4 py-2">Date Joined</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for staff in recent_staff %}
+            <tr>
+                <td class="border border-gray-300 px-4 py-2">{{ staff.first_name }} {{ staff.last_name }}</td>
+                <td class="border border-gray-300 px-4 py-2">{{ staff.position }}</td>
+                <td class="border border-gray-300 px-4 py-2">{{ staff.date_joined }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" class="text-center px-4 py-2">No recent staff.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

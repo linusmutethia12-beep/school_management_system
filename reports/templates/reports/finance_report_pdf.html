@@ -1,0 +1,23 @@
+<h1>Finance Report</h1>
+<table border="1" cellpadding="5" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Payment Type</th>
+            <th>Amount</th>
+            <th>Date Paid</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for payment in payments %}
+        <tr>
+            <td>{{ payment.student.name }}</td>
+            <td>{{ payment.payment_type }}</td>
+            <td>{{ payment.amount }}</td>
+            <td>{{ payment.date_paid|date:"Y-m-d" }}</td>
+            <td>{{ payment.status }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

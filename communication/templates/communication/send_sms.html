@@ -1,0 +1,14 @@
+<h2>Send SMS</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+Phone Number:
+<input type="text" name="phone">
+
+Message:
+<textarea name="message"></textarea>
+
+<button type="submit">Send SMS</button>
+
+</form>
